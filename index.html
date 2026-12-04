@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تقويم – مدقق النصوص العلمية</title>
 <link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#173d2f">
+<meta name="apple-mobile-web-app-title" content="تقويم">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <style>
 /* VOICE: رسمي علمي هادئ، لطالب العلم والباحث
@@ -307,7 +312,7 @@ button,select,input{font:inherit;font-size:16px}
   <p class="sub">الأداة مجانية، وتعمل من حساب Claude الخاص بكل مستخدم.</p>
   <div class="igrid">
     <div class="ibox"><h3>ثبّته على جهازك</h3>
-      <ol>
+      <ol id="instSteps">
         <li>نزّل تطبيق Claude لسطح المكتب (ويندوز أو ماك) وسجّل الدخول.</li>
         <li>افتح رابط «تقويم» داخل التطبيق.</li>
         <li>اضغط زر «ثبّت تقويم» ليظهر برنامجًا مستقلًا بأيقونته ونافذته.</li>
@@ -395,6 +400,12 @@ if(WEB){
   let first=true;try{first=!sessionStorage.getItem('tq-v');sessionStorage.setItem('tq-v','1');}catch(e){}
   Promise.all([call('visits',first),call('proof',false)]).then(([v,pn])=>{if(v==null)return;put('st-v',v);put('st-p',pn);document.querySelectorAll('.st').forEach(x=>x.hidden=false);});
   $('goClaude').addEventListener('click',()=>{call('proof',true).then(n=>put('st-p',n));});
+  $('instSteps').innerHTML='<li><b>آيفون:</b> افتح الرابط في Safari، ثم زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> افتح الرابط في Chrome، ثم القائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li><b>الحاسوب:</b> في Chrome أو Edge اضغط أيقونة التثبيت في شريط العنوان، أو الزر أدناه.</li>';
+  $('instHint').textContent='تظهر أيقونة «تقويم» على شاشتك، ويُفتح كتطبيق مستقل.';
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('instBtn').classList.remove('hide');});
+  window.addEventListener('appinstalled',()=>{$('instBtn').classList.add('hide');$('instOk').classList.remove('hide');});
+  $('instBtn').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice;}catch(e){}dp=null;};
 }
 $('steps').innerHTML=STAGES.map((s,i)=>'<li><span class="n">'+AD(i+1)+'</span><div><h3>'+s[0]+'</h3><p>'+esc(s[1])+'</p></div></li>').join('');
 $('filt').innerHTML+=NAMES.map(n=>'<option>'+n+'</option>').join('');
@@ -417,7 +428,7 @@ async function cap(name){
 }
 if(!WEB)cap('sample').then(s=>{if(s)sample=s;});
 cap('downloads').then(d=>{if(d)downloads=d;});
-cap('desktop').then(async d=>{
+if(!WEB)cap('desktop').then(async d=>{
   if(d&&d.app&&d.app.dock){try{const b=await (await fetch('icon.png')).blob();const u=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});await d.app.dock.setIcon(u);}catch(e){}}
   if(!d||!d.install)return;
   try{
