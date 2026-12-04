@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقويم – مدقق النصوص العلمية</title>
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#173d2f">
+<meta name="apple-mobile-web-app-title" content="تقويم">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+/* VOICE: رسمي علمي هادئ، لطالب العلم والباحث
+   IDEA: ورقة بروفة مصحّحة: نص مظلّل وحواشٍ مرقّمة في الهامش
+   PICTURE: صفحة مدقّقة في الصدر، فيها تصحيحات مرقّمة وآية بالرسم العثماني
+   COLOUR+TYPE: أبيض وحبر داكن وأخضر علمي عميق وأصفر التظليل وحده؛ خط قمرة للواجهة، النسخ للنصوص، حفص للآيات
+   LAYOUT: صدر بعمودين، ثم الأداة، المراحل، قبل وبعد، المصادر، التواصل */
+@font-face{font-family:Qomra;src:url(qomra-regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:Qomra;src:url(qomra-medium.otf) format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:Qomra;src:url(qomra-bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:Qomra;src:url(qomra-black.otf) format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:Hafs;src:url(hafs.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101413);--paper:light-dark(#f3f5f3,#171d1b);--ink:light-dark(#18201d,#e9ece9);--mute:light-dark(#59625e,#a1aaa5);--line:light-dark(#dbe0dc,#2a3330);--g:light-dark(#1d4d3b,#83c2a3);--gd:light-dark(#173d2f,#0e1a16);--hl:#ffe74a;--red:light-dark(#9f2a1f,#f08e84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.75 Qomra,Alexandria,"Noto Naskh Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(30px,5vw,72px) max(5vw,16px)}.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:Qomra,Alexandria,sans-serif;line-height:1.25;text-wrap:balance;margin:0}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:700}
+.kick{font-weight:500;color:var(--g);font-size:14px;margin:0 0 6px}
+.sub{color:var(--mute);margin:8px 0 26px;max-width:62ch}
+mark{background:var(--hl);color:#1a1a10;padding:0 3px;border-radius:2px}
+.q{font-family:Hafs,"Noto Naskh Arabic",serif;font-size:1.12em}
+.naskh{font-family:"Noto Naskh Arabic",serif}
+a{color:var(--g)}
+button,select,input{font:inherit;font-size:16px}
+.btn{min-height:46px;padding:8px 22px;border-radius:8px;border:1.5px solid var(--g);background:var(--g);color:light-dark(#fff,#0b1511);cursor:pointer;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.hide{display:none!important}[hidden]{display:none!important}.hint{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--gd);color:#eef3ef}
+.bar0{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,48px)}
+.me{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.me img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.55)}
+.me small{display:block;font-size:12px;opacity:.7;line-height:1.3}.me b{font-weight:500;font-size:15px}
+.soc{display:flex;gap:8px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);color:#eef3ef}
+.soc a:hover{background:rgba(255,255,255,.1)}
+.soc svg{width:20px;height:20px;fill:currentColor}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(48px,7vw,84px);font-weight:700;line-height:1.55;letter-spacing:0;margin:0}
+.tagline{display:inline-block;margin:6px 0 0;padding:4px 14px;border-inline-start:4px solid var(--hl);font-weight:500;font-size:clamp(16px,1.7vw,19px);color:#eef3ef;background:rgba(255,255,255,.07)}
+.hero .lead{font-size:clamp(15.5px,1.5vw,17px);opacity:.88;margin:18px 0 24px;max-width:40ch}
+.hero .btn{background:var(--hl);border-color:var(--hl);color:#1a1a10}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:13px;opacity:.85}
+.facts b{display:block;font-size:19px;font-weight:700;opacity:1}
+.proof{background:#fff;color:#1d221f;border-radius:6px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);padding:clamp(18px,3vw,30px);position:relative;transform:rotate(-1.2deg)}
+.proof::before{content:"";position:absolute;inset:10px -10px -10px 10px;background:#dfe7e2;border-radius:6px;z-index:-1;transform:rotate(2.2deg)}
+.proof .doc{font-family:"Noto Naskh Arabic",serif;font-size:clamp(16px,1.6vw,18px);line-height:2.15;margin:0}
+.proof sup{font:700 11px Qomra,Alexandria,sans-serif;color:#1d4d3b;margin-inline-start:1px}
+.proof mark{background:#ffe74a}
+.notes{border-top:1px dashed #b9c4bd;margin-top:14px;padding-top:10px;display:grid;gap:4px;font-size:14px;color:#46504b}
+.notes span b{color:#1d4d3b;font-weight:700}
+.notes del{color:#9f2a1f}
+.sample{font-size:12px;color:#7b857f;margin:10px 0 0}
+@media(max-width:800px){.hgrid{grid-template-columns:1fr}.proof{transform:none}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="bar0">
+    <a class="me" href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener"><img src="anas.jpg" alt="أ. أنس حسام عكيلة" width="56" height="56"><span><small>إعداد</small><b>أ. أنس حسام عكيلة</b><small>غزة – فلسطين</small></span></a>
+    <div class="soc">
+      <a href="https://wa.me/970597198376" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.4-.5-.5z"/></svg></a>
+      <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14z"/></svg></a>
+    </div>
+  </div>
+  <div class="hgrid">
+    <div>
+      <h1>تَقْوِيمٌ</h1>
+      <p class="tagline">مدقّق النصوص العلمية والشرعية</p>
+      <p class="lead">أداة لتدقيق البحوث والكتب العربية في ملفات Word، تمرّ على النص في تسع مراحل، وتكتب الآيات برسم مصحف المدينة، وتعيد إليك الملف مصحّحًا جاهزًا مع تقرير مفصّل.</p>
+      <a class="btn" href="#tool">ابدأ برفع ملفك</a>
+      <div class="facts"><span><b>٩</b>مراحل تدقيق</span><span><b>٦٢٣٦</b>آية من مصحف المدينة</span><span><b>ملفك</b>يبقى على جهازك</span><span class="st" hidden><b id="st-v">٠</b>زيارة</span><span class="st" hidden><b id="st-p">٠</b>عملية تدقيق</span></div>
+    </div>
+    <figure class="proof" style="margin:0">
+      <p class="doc">قال المعلم: «<mark>إنّ</mark><sup>١</sup> الحفظَ يحتاج <mark>إلى</mark><sup>٢</sup> مراجعةٍ دائمة، وإنّ الطلابَ <mark>المجتهدين</mark><sup>٣</sup> يُكرَّمون». قال تعالى: ﴿<mark class="q">إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ</mark>﴾<sup>٤</sup> <mark>[البقرة: ١٥٣]</mark></p>
+      <div class="notes">
+        <span><b>١ الهمزات:</b> <del>ان</del> ← إنّ؛ همزة «إنّ» همزة قطع مكسورة.</span>
+        <span><b>٢ الإملاء:</b> <del>الى</del> ← إلى؛ تُكتب ياءً لا ألفًا.</span>
+        <span><b>٣ النحو:</b> <del>المجتهدون</del> ← المجتهدين؛ صفة لاسم «إنّ» المنصوب.</span>
+        <span><b>٤ الآيات:</b> كُتبت برسم مصحف المدينة، وأُضيف موضعها.</span>
+      </div>
+      <p class="sample">مثال توضيحي لشكل التدقيق</p>
+    </figure>
+  </div>
+</div></header>
+
+<style>
+.tool{background:var(--paper)}
+.sheet{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:clamp(18px,3vw,34px);display:grid;gap:24px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:30px 18px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--g);background:color-mix(in srgb,var(--g) 6%,transparent)}
+.drop b{display:block;font-size:17px;font-weight:500}.drop>span{color:var(--mute);font-size:14px}
+.fname{color:var(--g)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.opts .t{display:block;font-weight:500;margin-bottom:6px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg input{position:absolute;opacity:0}
+.seg label{flex:1;text-align:center;padding:9px 6px;cursor:pointer;min-height:46px;font-size:15px;display:grid;place-items:center;transition:background .15s}
+.seg label+input+label{border-inline-start:1px solid var(--line)}
+.seg input:checked+label{background:var(--g);color:light-dark(#fff,#0b1511);font-weight:700}
+.seg input:focus-visible+label{outline:3px solid var(--g);outline-offset:-3px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14.5px}.chk input{width:20px;height:20px;accent-color:var(--g)}
+.gorow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.msg{font-size:14px;color:var(--red);margin:0}
+.pbar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--g);transition:width .4s}
+</style>
+<section class="band tool" id="tool"><div class="wrap">
+  <p class="kick">الأداة</p>
+  <h2>ارفع بحثك وابدأ التدقيق</h2>
+  <p class="sub">يُقرأ الملف داخل متصفحك، ولا يُرسل منه إلا نص الفقرات. وتعود إليك نسخة مصحّحة جاهزة بلا أي علامات، ويبقى ملفك الأصلي كما هو.</p>
+  <div class="sheet webbox" id="webbox" hidden>
+    <b style="font-size:17px;font-weight:500">التدقيق يجري داخل Claude بحسابك أنت، مجانًا</b>
+    <ol style="margin:0;padding-inline-start:22px;display:grid;gap:6px">
+      <li>اضغط الزر أدناه، فتُفتح أداة «تقويم» في Claude.</li>
+      <li>سجّل الدخول بحساب Claude (مجاني) إن لم تكن مسجّلًا.</li>
+      <li>ارفع ملف Word، واختر عمق التدقيق، ثم نزّل ملفك المصحّح.</li>
+    </ol>
+    <a class="btn sgo" id="goClaude" href="https://claude.ai/artifact/GheTtpfnuhcAc6KPBtJmVk" target="_blank" rel="noopener" style="justify-self:start">ابدأ التدقيق في Claude</a>
+  </div>
+  <div class="sheet" id="toolSheet">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختر ملف Word">
+      <b id="dropT">اسحب ملف Word هنا أو اضغط للاختيار</b>
+      <span>ملفات ‎.docx فقط</span>
+      <input type="file" id="file" accept=".docx" hidden>
+    </div>
+    <div class="opts">
+      <div><span class="t">عمق التدقيق</span>
+        <div class="seg">
+          <input type="radio" name="lvl" id="l1" value="خفيف"><label for="l1">خفيف</label>
+          <input type="radio" name="lvl" id="l2" value="معتدل" checked><label for="l2">معتدل</label>
+          <input type="radio" name="lvl" id="l3" value="معمّق"><label for="l3">معمّق</label>
+        </div><p class="hint" id="lvlHint"></p></div>
+      <div><span class="t">نوع النص</span>
+        <div class="seg">
+          <input type="radio" name="kind" id="k1" value="شرعي" checked><label for="k1">شرعي</label>
+          <input type="radio" name="kind" id="k2" value="أكاديمي"><label for="k2">أكاديمي</label>
+          <input type="radio" name="kind" id="k3" value="عام"><label for="k3">عام</label>
+        </div><p class="hint">في النص الشرعي لا تُمسّ ألفاظ الأحاديث والآثار، ويُنبَّه عليها فقط.</p></div>
+      <div><span class="t">رسم الآيات</span>
+        <div class="seg">
+          <input type="radio" name="rasm" id="r1" value="عثماني" checked><label for="r1">عثماني</label>
+          <input type="radio" name="rasm" id="r2" value="كما هو"><label for="r2">كما في الملف</label>
+        </div>
+        <label class="chk"><input type="checkbox" id="addRef" checked> إضافة موضع الآية بعدها [السورة: الآية]</label>
+        <p class="hint">تُكتب الآيات بين القوسين ﴿ ﴾. <a href="#" id="font">نزّل خط المصحف</a> لتظهر في Word.</p></div>
+    </div>
+    <div class="gorow">
+      <button class="btn" id="start" disabled>ابدأ التدقيق</button>
+      <button class="btn alt hide" id="stop">إيقاف</button>
+      <span id="info" class="hint" style="margin:0"></span>
+    </div>
+    <div id="prog" class="hide"><div class="pbar"><i id="barI"></i></div><p class="hint" id="progT"></p></div>
+    <p class="msg" id="msg"></p>
+  </div>
+</div></section>
+
+<style>
+.res{border-top:1px solid var(--line)}
+.sum{display:grid;gap:8px;margin:14px 0 24px;max-width:720px}
+.row{display:grid;grid-template-columns:10em 1fr 3em;gap:12px;align-items:center;font-size:15px}
+.row .m{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.row .m i{display:block;height:100%;background:var(--g)}
+.row b{text-align:left;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.tools{position:sticky;top:0;background:var(--bg);z-index:2}}
+.tools select{min-height:46px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.list{display:grid;gap:10px;padding:0;margin:12px 0 0;list-style:none}
+.fx{display:grid;grid-template-columns:28px 1fr;gap:12px;border:1px solid var(--line);border-radius:8px;padding:14px}
+.fx.note{border-inline-start:4px solid var(--red)}
+.fx.off{opacity:.45}
+.fx input{width:22px;height:22px;margin-top:4px;accent-color:var(--g)}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:4px;background:color-mix(in srgb,var(--g) 12%,transparent);color:var(--g);font-weight:700;margin-inline-end:8px}
+.fx.note .tag{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.pn{font-size:13px;color:var(--mute)}
+.ch{font-family:"Noto Naskh Arabic",serif;font-size:19px;margin:6px 0;overflow-wrap:anywhere}
+.ch del{color:var(--red)}
+.why{font-size:15px;color:var(--mute);margin:0}
+.why a{font-weight:700}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<main class="band res hide" id="res"><div class="wrap">
+  <p class="kick">النتائج</p>
+  <h2 id="resT">النتائج</h2>
+  <div class="sum" id="sum"></div>
+  <div class="tools">
+    <select id="filt" aria-label="تصفية حسب المرحلة"><option value="">كل المراحل</option></select>
+    <button class="btn alt" id="all">تحديد الكل</button>
+    <button class="btn alt" id="none">إلغاء الكل</button>
+    <button class="btn" id="dl">تنزيل الملف المصحّح</button>
+    <button class="btn alt" id="dlh">نسخة مظلّلة للمراجعة</button>
+    <button class="btn alt" id="dlr">تنزيل التقرير</button>
+  </div>
+  <p class="hint">الملف المصحّح نظيف وجاهز للاستعمال، بلا تظليل ولا تعليقات. أما النسخة المظلّلة فتُظهر مواضع التعديل لمراجعتها. والتصحيحات المحددة فقط هي التي تُطبَّق. التنبيهات (بالخط الأحمر) لا تغيّر النص، وتظهر في التقرير لتراجعها بنفسك.</p>
+  <ul class="list" id="list"></ul>
+</div></main>
+
+<style>
+.stages{border-top:1px solid var(--line)}
+.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 48px;margin:0;padding:0;list-style:none}
+.rail li{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rail .n{width:46px;height:46px;border-radius:50%;border:2px solid var(--g);color:var(--g);display:grid;place-items:center;font-weight:700;font-size:19px}
+.rail li:nth-child(n+8) .n{background:var(--g);color:light-dark(#fff,#0b1511)}
+.rail h3{font-size:17px;font-weight:500;margin-top:2px}
+.rail p{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.65}
+</style>
+<section class="band stages"><div class="wrap">
+  <p class="kick">المنهج</p>
+  <h2>المراحل التي يمرّ بها بحثك</h2>
+  <p class="sub">يُفحص النص على هذه المراحل بالترتيب. المرحلتان الأخيرتان خاصتان بالنص الشرعي: الآيات تُطابَق آليًا مع المصحف، والأحاديث يُنبَّه عليها للتحقق.</p>
+  <ol class="rail" id="steps"></ol>
+</div></section>
+
+<style>
+.ex{background:var(--paper)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.tabs button{flex:none;min-height:44px;padding:6px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500;scroll-snap-align:start}
+.tabs button[aria-selected=true]{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0b1511);font-weight:700}
+.pairs{display:grid;gap:14px;margin-top:18px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pair .bf,.pair .af{padding:16px 18px}
+.pair small{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.pair .txt{font-family:"Noto Naskh Arabic",serif;font-size:clamp(16px,1.7vw,18px);line-height:1.9}
+.pair .bf .w{text-decoration:underline wavy var(--red);text-underline-offset:6px;text-decoration-thickness:1.5px}
+.pair .ar{display:grid;place-items:center;color:var(--g);font-size:22px;border-inline:1px dashed var(--line)}
+.pair .rule{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 18px;font-size:14.5px;color:var(--mute);background:color-mix(in srgb,var(--g) 4%,transparent)}
+.pair .rule b{color:var(--g)}
+@media(max-width:640px){.pair{grid-template-columns:1fr}.pair .ar{border:0;border-block:1px dashed var(--line);height:34px;transform:rotate(-90deg);border:0}}
+</style>
+<section class="band ex"><div class="wrap">
+  <p class="kick">قبل وبعد</p>
+  <h2>أمثلة من كل مرحلة</h2>
+  <p class="sub">هكذا يظهر الخطأ قبل التدقيق، وهكذا يعود إليك بعده مع القاعدة.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="pairs" id="pairs"></div>
+</div></section>
+
+<style>
+.src{border-top:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.sbox{border:1px solid var(--line);border-radius:10px;padding:20px}
+.sbox h3{font-size:16.5px;font-weight:500;color:var(--g);margin-bottom:10px}
+.sbox ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.sbox li{font-size:14px;line-height:1.6}.sbox li b{display:block;font-weight:500}
+.sbox li span{color:var(--mute);font-size:14px}
+.lim{margin-top:22px;font-size:14px;color:var(--mute);max-width:80ch}
+</style>
+<section class="band src"><div class="wrap">
+  <p class="kick">المصادر</p>
+  <h2>على ماذا تعتمد الأداة؟</h2>
+  <p class="sub">مصادر موثوقة عند طلاب العلم، بعضها مضمّن في الأداة نفسها، وبعضها تُبنى عليه قواعد التدقيق، وبعضها تُحال إليه للتحقق.</p>
+  <div class="sgrid">
+    <div class="sbox"><h3>القرآن الكريم</h3><ul>
+      <li><b><a href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener">مجمع الملك فهد لطباعة المصحف الشريف</a></b><span>نص مصحف المدينة برواية حفص وخطه (الإصدار ١٨)، مضمّن كاملًا في الأداة، وتُطابَق عليه كل آية.</span></li>
+      <li><b><a href="https://quran.ksu.edu.sa/" target="_blank" rel="noopener">مشروع المصحف الإلكتروني – جامعة الملك سعود</a></b><span>لمراجعة الآية في صفحتها من المصحف مع التفاسير.</span></li>
+      <li><b><a href="https://tanzil.net/" target="_blank" rel="noopener">مشروع تنزيل</a></b><span>نص قرآني موثّق ومدقّق، للبحث في الآيات.</span></li>
+    </ul></div>
+    <div class="sbox"><h3>الحديث الشريف</h3><ul>
+      <li><b><a href="https://dorar.net/hadith" target="_blank" rel="noopener">الموسوعة الحديثية – الدرر السنية</a></b><span>يُحال إليها كل حديث للتحقق من لفظه وحكمه.</span></li>
+      <li><b><a href="https://hadeeth.com/" target="_blank" rel="noopener">الباحث الحديثي</a></b><span>للتحقق السريع من صحة الحديث وأحكام العلماء عليه.</span></li>
+      <li><b><a href="https://hadeethenc.com/ar/home" target="_blank" rel="noopener">موسوعة الأحاديث النبوية</a></b><span>أحاديث صحيحة مع شرح ميسّر.</span></li>
+      <li><b><a href="https://sunnah.com/" target="_blank" rel="noopener">Sunnah.com</a></b><span>نصوص كتب السنة المشهورة مع أرقام الأحاديث فيها.</span></li>
+    </ul></div>
+    <div class="sbox"><h3>اللغة والمعاجم</h3><ul>
+      <li><b><a href="https://www.m-a-arabia.com/" target="_blank" rel="noopener">مجمع اللغة العربية على الشبكة العالمية</a></b><span>فتاوى لغوية وقرارات في الصواب والخطأ.</span></li>
+      <li><b><a href="https://www.baheth.info/" target="_blank" rel="noopener">الباحث العربي</a></b><span>بحث في أمهات المعاجم العربية معًا.</span></li>
+      <li><b><a href="https://www.dohadictionary.org/" target="_blank" rel="noopener">معجم الدوحة التاريخي للغة العربية</a></b><span>معاني الألفاظ وجذورها وتاريخ استعمالها.</span></li>
+      <li><b><a href="https://shamela.ws/" target="_blank" rel="noopener">المكتبة الشاملة</a></b><span>لمراجعة كتب النحو والصرف والإملاء المعتمدة.</span></li>
+    </ul></div>
+    <div class="sbox"><h3>كتب قواعد التدقيق</h3><ul>
+      <li><b>قواعد الإملاء</b><span>عبد السلام هارون</span></li>
+      <li><b>الترقيم وعلاماته في اللغة العربية</b><span>أحمد زكي باشا</span></li>
+      <li><b>جامع الدروس العربية</b><span>مصطفى الغلاييني (النحو والصرف)</span></li>
+      <li><b>شذا العَرف في فن الصرف</b><span>أحمد الحملاوي</span></li>
+      <li><b>معجم الصواب اللغوي</b><span>أحمد مختار عمر</span></li>
+      <li><b>معجم الأخطاء الشائعة</b><span>محمد العدناني</span></li>
+    </ul></div>
+  </div>
+  <p class="lim">حدود الأداة: التدقيق اللغوي يجريه Claude ملتزمًا بقواعد هذه المراجع، فهو عون للمدقق لا بديل عن مراجعته. لا تُدقَّق الحواشي السفلية ولا النصوص داخل الأشكال، وتظهر التصحيحات في Word مظلّلة دون تتبّع تغييرات.</p>
+</div></section>
+
+<style>
+.inst{border-top:1px solid var(--line)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.ibox{border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:12px;align-content:start}
+.ibox h3{font-size:17px;font-weight:500}
+.ibox ol{margin:0;padding-inline-start:22px;display:grid;gap:6px;font-size:14.5px}
+.ibox .lnk{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ibox code{font-size:13.5px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px;direction:ltr;unicode-bidi:isolate;flex:1 1 260px}
+.ok{color:var(--g);font-size:14px;font-weight:700}
+</style>
+<section class="band inst" id="install"><div class="wrap">
+  <p class="kick">الاستخدام</p>
+  <h2>ثبّته على جهازك وشاركه</h2>
+  <p class="sub">الأداة مجانية، وتعمل من حساب Claude الخاص بكل مستخدم.</p>
+  <div class="igrid">
+    <div class="ibox"><h3>ثبّته على جهازك</h3>
+      <ol id="instSteps">
+        <li>نزّل تطبيق Claude لسطح المكتب (ويندوز أو ماك) وسجّل الدخول.</li>
+        <li>افتح رابط «تقويم» داخل التطبيق.</li>
+        <li>اضغط زر «ثبّت تقويم» ليظهر برنامجًا مستقلًا بأيقونته ونافذته.</li>
+      </ol>
+      <div><button class="btn hide" id="instBtn">ثبّت تقويم على جهازك</button><span class="ok hide" id="instOk">تقويم مثبّت على جهازك.</span></div>
+      <p class="hint" id="instHint">يظهر زر التثبيت عند فتح الصفحة من تطبيق Claude لسطح المكتب. وعلى الجوال يكفي فتح الرابط في تطبيق Claude.</p>
+    </div>
+    <div class="ibox"><h3>شاركه مع طلاب العلم</h3>
+      <ol>
+        <li>انسخ الرابط وأرسله عبر واتساب أو فيسبوك أو البريد.</li>
+        <li>يفتحه المستخدم ويسجّل الدخول بحساب Claude (مجاني).</li>
+        <li>يرفع ملفه ويدقّقه، والتدقيق يُحسب من حسابه هو.</li>
+      </ol>
+      <div class="lnk"><code id="link">https://claude.ai/artifact/GheTtpfnuhcAc6KPBtJmVk</code><button class="btn alt" id="copy">نسخ الرابط</button></div>
+      <a class="btn alt" href="https://wa.me/?text=%D8%AA%D9%8E%D9%82%D9%92%D9%88%D9%90%D9%8A%D9%85%D9%8C%20%E2%80%93%20%D9%85%D8%AF%D9%82%D9%91%D9%90%D9%82%20%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9%3A%20https%3A%2F%2Fclaude.ai%2Fartifact%2FGheTtpfnuhcAc6KPBtJmVk" target="_blank" rel="noopener" style="justify-self:start">أرسله عبر واتساب</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--gd);color:#eef3ef}
+.cgrid{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cgrid .p{display:flex;gap:16px;align-items:center}
+.cgrid img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4)}
+.cgrid h2{font-size:clamp(19px,2.2vw,24px);font-weight:500}
+.cgrid p{margin:4px 0 0;opacity:.8}
+.cbtn{display:flex;gap:10px;flex-wrap:wrap}
+.cbtn a{min-height:48px;padding:8px 20px;border-radius:8px;display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.4);color:#eef3ef}
+.cbtn a.wa{background:var(--hl);border-color:var(--hl);color:#1a1a10}
+.cbtn svg{width:20px;height:20px;fill:currentColor}
+.cbtn bdi{font-weight:500;direction:ltr;unicode-bidi:isolate}
+footer{padding:16px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+</style>
+<section class="band contact"><div class="wrap cgrid">
+  <div class="p"><img src="anas.jpg" alt="" width="96" height="96"><div><h2>أ. أنس حسام عكيلة</h2><p>غزة – فلسطين</p><p>لملاحظاتك واقتراحاتك على الأداة</p></div></div>
+  <div class="cbtn">
+    <a class="wa" href="https://wa.me/970597198376" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>واتساب <bdi>+970 597 198 376</bdi></a>
+    <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14z"/></svg>فيسبوك</a>
+  </div>
+</div></section>
+<footer>تَقْوِيمٌ · إعداد أ. أنس حسام عكيلة – غزة، فلسطين</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const XMLNS='http://www.w3.org/XML/1998/namespace';
+const QFONT='KFGQPC HAFS Uthmanic Script';
+const STAGES=[
+ ['الإملاء والهمزات','رسم الكلمات، وهمزات القطع والوصل، والهمزة المتوسطة والمتطرفة، والتاء المربوطة والهاء.'],
+ ['النحو','الإعراب، والمطابقة بين المبتدأ والخبر والصفة والموصوف، والعدد والمعدود.'],
+ ['الصرف','صيغ الأفعال والمشتقات والجموع والنسب والاسم المنقوص.'],
+ ['الضبط بالشكل','تصحيح الحركات الخاطئة، وضبط ما قد يُلبِس على القارئ.'],
+ ['الترقيم','الفاصلة والنقطة وعلامات الاستفهام والتنصيص والأقواس، والمسافات حولها.'],
+ ['الأخطاء الشائعة','الاستعمالات الخاطئة الشائعة في الكتابة المعاصرة وصوابها.'],
+ ['الأسلوب والمعنى','الركاكة والتكرار وطول الجمل، والتنبيه على الغموض أو التناقض.'],
+ ['الآيات القرآنية','مطابقة كل آية بين ﴿ ﴾ مع نص مصحف المدينة، وكتابتها بالرسم العثماني وذكر موضعها.'],
+ ['الأحاديث','التنبيه على ألفاظ الأحاديث والآثار، مع رابط للتحقق منها في الدرر السنية.']];
+const NAMES=STAGES.map(s=>s[0]);
+const QST=NAMES[7],HST=NAMES[8],MST=NAMES[6];
+const EX=[
+ ['الإملاء والهمزات',[['<span class="w">إنشاء الله</span> نلتقي غدًا','<mark>إن شاء الله</mark> نلتقي غدًا','«إن شاء» أداة شرط وفعل، أما «إنشاء» فمصدر بمعنى الإيجاد.'],['<span class="w">إستعان</span> الطالب بشيخه','<mark>استعان</mark> الطالب بشيخه','همزة الماضي السداسي همزة وصل لا تُكتب.']]],
+ ['النحو',[['إنّ <span class="w">المعلمون</span> مخلصون','إنّ <mark>المعلمين</mark> مخلصون','اسم «إنّ» منصوب، وجمع المذكر السالم يُنصب بالياء.'],['كان الطالبان <span class="w">مجتهدان</span>','كان الطالبان <mark>مجتهدَين</mark>','خبر «كان» منصوب، والمثنى يُنصب بالياء.']]],
+ ['الصرف',[['البيتُ <span class="w">مَبيوع</span>','البيتُ <mark>مَبِيع</mark>','اسم المفعول من الأجوف اليائي «باع» على «مَبِيع».'],['هذا <span class="w">قاضيٌ</span> عادل','هذا <mark>قاضٍ</mark> عادل','الاسم المنقوص النكرة تُحذف ياؤه في الرفع والجر ويُنوَّن.']]],
+ ['الضبط بالشكل',[['قرأ الطالبُ <span class="w">الدرسُ</span>','قرأ الطالبُ <mark>الدرسَ</mark>','المفعول به منصوب.'],['<span class="w">عَلِمَ</span> الشيخُ طلابَه التجويد','<mark>عَلَّمَ</mark> الشيخُ طلابَه التجويد','الضبط يرفع اللبس بين «عَلِمَ» بمعنى عرف و«عَلَّمَ» بمعنى درّس.']]],
+ ['الترقيم',[['قال الشيخ<span class="w"> </span>إن الحفظ يحتاج إلى مراجعة','قال الشيخ<mark>:</mark> «إنّ الحفظ يحتاج إلى مراجعة<mark>»</mark>','النقطتان بعد القول، وعلامتا التنصيص حول الكلام المنقول.'],['هل حفظتَ وِردك <span class="w">.</span>','هل حفظتَ وِردك<mark>؟</mark>','علامة الاستفهام بعد الجملة الاستفهامية، بلا مسافة قبلها.']]],
+ ['الأخطاء الشائعة',[['<span class="w">تواجد</span> الطلاب في المسجد','<mark>حضر</mark> الطلاب في المسجد','«تواجد» من الوَجْد وهو شدة الشوق، والصواب «حضر» أو «وُجِد».'],['<span class="w">سوف لن</span> نتأخر','<mark>لن</mark> نتأخر','لا تجتمع «سوف» و«لن»؛ فـ«لن» تكفي للنفي في المستقبل.']]],
+ ['الأسلوب والمعنى',[['<span class="w">قام المعلم بشرح</span> الدرس','<mark>شرح المعلم</mark> الدرس','الفعل المباشر أوضح وأوجز من «قام بـ».']]],
+ ['الآيات القرآنية',[['﴿<span class="w">ان الله مع الصابرين</span>﴾','﴿<mark class="q">إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ</mark>﴾ <mark>[البقرة: ١٥٣]</mark>','تُطابَق الآية مع مصحف المدينة، وتُكتب بالرسم العثماني ويُضاف موضعها.'],['﴿إنما <span class="w">المؤمنين</span> إخوة﴾','تنبيه: لا يطابق المصحف، والصواب: ﴿<mark class="q">إِنَّمَا ٱلۡمُؤۡمِنُونَ إِخۡوَةٞ</mark>﴾ [الحجرات: ١٠]','ما يخالف المصحف لا يُغيَّر آليًا، بل يُعرض عليك النص الصحيح لتعتمده.']]],
+ ['الأحاديث',[['قال ﷺ: «إنما الأعمال <span class="w">بالنية</span>»','تنبيه: اللفظ المشهور «إنما الأعمال <mark>بالنيات</mark>»، مع رابط للتحقق في الدرر السنية','ألفاظ الأحاديث لا تُغيَّر آليًا، ويُنبَّه على ما يحتاج إلى تحقق.']]]];
+const LV={'خفيف':'يصحّح الأخطاء القطعية فقط: الإملاء والهمزات والنحو والترقيم الضروري.','معتدل':'يضيف الأخطاء الشائعة وتحسين الترقيم والضبط، ولا يمسّ الأسلوب إلا في الركاكة الواضحة.','معمّق':'يضيف تحسين الأسلوب والصياغة، مع الحفاظ على المعنى وصوت الكاتب.'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let zip=null,xml='',fname='',paras=[],fixes=[],sample=null,downloads=null,ctrl=null,Q=null,qCount=0;
+
+
+const WEB=/github\.io$/i.test(location.hostname);
+if(WEB){
+  $('webbox').hidden=false;$('toolSheet').hidden=true;
+  $('link').textContent=location.origin+location.pathname;
+  const B='https://abacus.jasoncameron.dev',NS='taqweem-anas-akeela';
+  const call=(k,hit)=>fetch(B+'/'+(hit?'hit':'get')+'/'+NS+'/'+k).then(r=>r.ok?r.json():(r.status===404?{value:0}:Promise.reject())).then(d=>Number(d.value)||0).catch(()=>null);
+  const put=(id,n)=>{if(n!=null)$(id).textContent=n.toLocaleString('ar');};
+  let first=true;try{first=!sessionStorage.getItem('tq-v');sessionStorage.setItem('tq-v','1');}catch(e){}
+  Promise.all([call('visits',first),call('proof',false)]).then(([v,pn])=>{if(v==null)return;put('st-v',v);put('st-p',pn);document.querySelectorAll('.st').forEach(x=>x.hidden=false);});
+  $('goClaude').addEventListener('click',()=>{call('proof',true).then(n=>put('st-p',n));});
+  $('instSteps').innerHTML='<li><b>آيفون:</b> افتح الرابط في Safari، ثم زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد:</b> افتح الرابط في Chrome، ثم القائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li><b>الحاسوب:</b> في Chrome أو Edge اضغط أيقونة التثبيت في شريط العنوان، أو الزر أدناه.</li>';
+  $('instHint').textContent='تظهر أيقونة «تقويم» على شاشتك، ويُفتح كتطبيق مستقل.';
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('instBtn').classList.remove('hide');});
+  window.addEventListener('appinstalled',()=>{$('instBtn').classList.add('hide');$('instOk').classList.remove('hide');});
+  $('instBtn').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice;}catch(e){}dp=null;};
+}
+$('steps').innerHTML=STAGES.map((s,i)=>'<li><span class="n">'+AD(i+1)+'</span><div><h3>'+s[0]+'</h3><p>'+esc(s[1])+'</p></div></li>').join('');
+$('filt').innerHTML+=NAMES.map(n=>'<option>'+n+'</option>').join('');
+$('tabs').innerHTML=EX.map((e,i)=>'<button role="tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+e[0]+'</button>').join('');
+const showEx=i=>{
+  [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  $('pairs').innerHTML=EX[i][1].map(p=>'<div class="pair"><div class="bf"><small>قبل</small><div class="txt">'+p[0]+'</div></div><div class="ar" aria-hidden="true">←</div><div class="af"><small>بعد</small><div class="txt">'+p[1]+'</div></div><div class="rule"><b>القاعدة:</b> '+p[2]+'</div></div>').join('');
+};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)showEx(+b.dataset.i);};
+$('tabs').onkeydown=e=>{const c=[...$('tabs').children],i=c.findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const n=(i+(e.key==='ArrowLeft'?1:-1)+c.length)%c.length;showEx(n);c[n].focus();c[n].scrollIntoView({block:'nearest',inline:'nearest'});}};
+showEx(0);
+const val=n=>document.querySelector('[name='+n+']:checked').value;
+const setHint=()=>$('lvlHint').textContent=LV[val('lvl')];
+document.querySelectorAll('[name=lvl]').forEach(r=>r.addEventListener('change',setHint));setHint();
+
+async function cap(name){
+  for(let i=0;i<50&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,200));
+  if(!(window.claude&&window.claude.use))return null;
+  try{return await window.claude.use(name);}catch(e){return null;}
+}
+if(!WEB)cap('sample').then(s=>{if(s)sample=s;});
+cap('downloads').then(d=>{if(d)downloads=d;});
+if(!WEB)cap('desktop').then(async d=>{
+  if(d&&d.app&&d.app.dock){try{const b=await (await fetch('icon.png')).blob();const u=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});await d.app.dock.setIcon(u);}catch(e){}}
+  if(!d||!d.install)return;
+  try{
+    const st=await d.install.state();
+    if(st==='available'){$('instBtn').classList.remove('hide');$('instHint').textContent='';}
+    else if(st==='installed'){$('instOk').classList.remove('hide');$('instHint').textContent='';}
+  }catch(e){}
+  $('instBtn').onclick=async()=>{try{await d.install.request();const st=await d.install.state();if(st==='installed'){$('instBtn').classList.add('hide');$('instOk').classList.remove('hide');}}catch(e){}};
+});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').textContent);$('copy').textContent='نُسخ ✓';}catch(e){$('copy').textContent='انسخه يدويًا';}setTimeout(()=>$('copy').textContent='نسخ الرابط',2500);};
+
+
+/* ---------- قراءة ملف Word ---------- */
+const parse=s=>new DOMParser().parseFromString(s,'application/xml');
+const isW=(n,name)=>n&&n.nodeType===1&&n.namespaceURI===W&&n.localName===name;
+function ownerP(n){n=n.parentNode;while(n&&!isW(n,'p'))n=n.parentNode;return n;}
+function parasOf(doc){const b=doc.getElementsByTagNameNS(W,'body')[0];return b?[...b.getElementsByTagNameNS(W,'p')]:[];}
+function segsOf(p){
+  const out=[];
+  for(const r of p.getElementsByTagNameNS(W,'r')){
+    if(ownerP(r)!==p)continue;
+    const kids=[...r.children].filter(k=>!isW(k,'rPr'));
+    const ts=kids.filter(k=>isW(k,'t'));
+    out.push({r,t:ts[0],text:ts.map(t=>t.textContent).join(''),simple:kids.length===1&&ts.length===1});
+  }
+  return out;
+}
+const textOf=p=>segsOf(p).map(s=>s.text).join('');
+
+async function load(file){
+  $('msg').textContent='';
+  if(!/\.docx$/i.test(file.name)){$('msg').textContent='الملف يجب أن يكون بصيغة ‎.docx';return;}
+  try{zip=await JSZip.loadAsync(file);const f=zip.file('word/document.xml');if(!f)throw 0;xml=await f.async('string');}
+  catch(e){$('msg').textContent='تعذّرت قراءة الملف. تأكد أنه ملف Word سليم.';return;}
+  fname=file.name.replace(/\.docx$/i,'');
+  paras=parasOf(parse(xml)).map(textOf);
+  const n=paras.filter(t=>/[؀-ۿ]/.test(t)).length;
+  const words=paras.join(' ').split(/\s+/).filter(Boolean).length;
+  const ay=paras.join('').split('﴿').length-1;
+  $('dropT').innerHTML='<span class="fname">'+esc(file.name)+'</span>';
+  $('info').textContent=AD(n)+' فقرة · نحو '+words.toLocaleString('ar')+' كلمة · '+AD(ay)+' موضعًا قرآنيًا';
+  $('start').disabled=false;
+}
+const drop=$('drop');
+drop.onclick=()=>$('file').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click();}};
+$('file').onchange=e=>e.target.files[0]&&load(e.target.files[0]);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];f&&load(f);};
+
+/* ---------- الآيات: مطابقة مع مصحف المدينة ---------- */
+const DIAC=/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ]/g;
+const N=s=>s.replace(DIAC,'').replace(/[أإآٱٲٳ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/ء/g,'').replace(/[^ء-ي]+/g,' ').trim();
+const toks=s=>s.split(/\s+/).filter(w=>N(w));
+function index(list){
+  let str='',map=[],wA=[],wI=[],g=0;
+  list.forEach((ws,a)=>ws.forEach((w,i)=>{const n=N(w).replace(/ /g,'');str+=n;for(let k=0;k<n.length;k++)map.push(g);wA.push(a);wI.push(i);g++;}));
+  return {str,map:Int32Array.from(map),wA,wI};
+}
+async function loadQ(){
+  if(Q)return Q;
+  const d=await (await fetch('quran.json')).json();
+  const U=d.a.map(x=>toks(x[2])),E=d.a.map(x=>toks(x[3]));
+  Q={a:d.a,names:d.s.map(s=>s.replace(DIAC,'')),U,E,iU:index(U),iE:index(E),inv:null};
+  return Q;
+}
+const ref=(a0,a1)=>{const x=Q.a[a0],y=Q.a[a1];return Q.names[x[0]-1]+': '+AD(x[1])+(a1!==a0?(x[0]===y[0]?'–'+AD(y[1]):' – '+Q.names[y[0]-1]+': '+AD(y[1])):'');};
+function exact(q){
+  const s=N(q).replace(/ /g,'');if(s.length<5)return null;
+  for(const [ix,src] of [[Q.iE,'E'],[Q.iU,'U']]){
+    let p=ix.str.indexOf(s);
+    while(p>=0){
+      const e=p+s.length-1;
+      if((p===0||ix.map[p-1]!==ix.map[p])&&(e===ix.str.length-1||ix.map[e+1]!==ix.map[e])){
+        const g0=ix.map[p],g1=ix.map[e],a0=ix.wA[g0],a1=ix.wA[g1];let i0=ix.wI[g0],i1=ix.wI[g1];
+        if(src==='E'){
+          const ok=a=>Q.E[a].length===Q.U[a].length;
+          if(!ok(a0)||!ok(a1)){
+            if(i0===0&&i1===Q.E[a1].length-1){i1=Q.U[a1].length-1;}else return {a0,a1,text:null};
+          }
+        }
+        const out=[];
+        for(let a=a0;a<=a1;a++){
+          const from=a===a0?i0:0,to=a===a1?i1:Q.U[a].length-1;
+          out.push(Q.U[a].slice(from,to+1).join(' '));
+          if(a<a1)out.push(AD(Q.a[a][1]));
+        }
+        return {a0,a1,text:out.join(' ')};
+      }
+      p=ix.str.indexOf(s,p+1);
+    }
+  }
+  return null;
+}
+function nearest(q){
+  if(!Q.inv){Q.inv=new Map();Q.E.forEach((ws,a)=>new Set(ws.map(w=>N(w))).forEach(w=>{if(!Q.inv.has(w))Q.inv.set(w,[]);Q.inv.get(w).push(a);}));}
+  const qw=[...new Set(N(q).split(' ').filter(w=>w.length>1))];if(qw.length<3)return null;
+  const sc=new Map();qw.forEach(w=>(Q.inv.get(w)||[]).forEach(a=>sc.set(a,(sc.get(a)||0)+1)));
+  let best=-1,bs=0;sc.forEach((v,a)=>{if(v>bs){bs=v;best=a;}});
+  return bs/qw.length>=.6?best:null;
+}
+function quoteRanges(t){const r=[],re=/﴿([^﴾]*)﴾/g;let m;while(m=re.exec(t))r.push([m.index,m.index+m[0].length,m[1]]);return r;}
+async function checkQuran(){
+  if(!paras.some(t=>t.includes('﴿')))return;
+  $('progT').textContent='تحميل نص المصحف ومطابقة الآيات…';
+  try{await loadQ();}catch(e){$('msg').textContent='تعذّر تحميل نص المصحف، فلم تُطابَق الآيات.';return;}
+  const uth=val('rasm')==='عثماني',addRef=$('addRef').checked;
+  paras.forEach((t,p)=>quoteRanges(t).forEach(([s0,e0,inner])=>{
+    const q=inner.trim();if(!q)return;
+    const at=s0+1+(inner.length-inner.trimStart().length);
+    const r=exact(q);
+    if(r){
+      qCount++;const rf=ref(r.a0,r.a1);
+      if(r.text&&uth&&q!==r.text)fixes.push({p,at,stage:QST,from:q,to:r.text,why:'كتابة الآية برسم مصحف المدينة ['+rf+']',on:true,font:true,noTrim:true});
+      if(!r.text)fixes.push({p,at,stage:QST,from:q,to:null,why:'الآية مطابقة للمصحف ['+rf+']، لكن تعذّر تحويل هذا الجزء آليًا إلى الرسم العثماني.'});
+      if(addRef&&!/^\s*[\[(]/.test(t.slice(e0)))fixes.push({p,at:e0-1,stage:QST,from:'﴾',to:'﴾ ['+rf+']',why:'إضافة موضع الآية',on:true});
+    }else{
+      const a=nearest(q);
+      fixes.push({p,at,stage:QST,from:q,to:null,why:a!==null?'لا يطابق نص المصحف. أقرب آية ['+ref(a,a)+']:':'لم يُعثر على هذا النص في المصحف، راجعه.',ayah:a!==null?Q.U[a].join(' '):null});
+    }
+  }));
+}
+
+/* ---------- التدقيق اللغوي ---------- */
+function batches(){
+  const out=[];let cur=[],len=0;
+  paras.forEach((t,i)=>{
+    if(!/[؀-ۿ]/.test(t)||t.replace(/﴿[^﴾]*﴾/g,'').trim().length<3)return;
+    if(cur.length&&(len+t.length>4500||cur.length>=30)){out.push(cur);cur=[];len=0;}
+    cur.push(i);len+=t.length;
+  });
+  if(cur.length)out.push(cur);
+  return out;
+}
+function prompt(ids){
+  const st=STAGES.filter(s=>s[0]!==QST);
+  return `أنت مدقق لغوي عربي محترف لبحوث طلاب العلم الشرعي والأكاديمي. دقّق الفقرات الآتية من ملف Word.
+عمق التدقيق: ${val('lvl')} — ${LV[val('lvl')]}
+نوع النص: ${val('kind')}.
+المراحل (استعمل اسم المرحلة حرفيًا): ${st.map(s=>s[0]+' ('+s[1]+')').join('، ')}.
+المراجع التي تلتزم بقواعدها: قواعد الإملاء لعبد السلام هارون، الترقيم وعلاماته لأحمد زكي باشا، جامع الدروس العربية للغلاييني، شذا العرف للحملاوي، معجم الصواب اللغوي لأحمد مختار عمر، معجم الأخطاء الشائعة للعدناني. وإذا اختلفت الأقوال في مسألة وكان لاستعمال الكاتب وجه مقبول فلا تغيّره.
+قواعد ملزمة:
+- تجاهل تمامًا كل ما بين القوسين ﴿ ﴾ فهو قرآن يُراجَع بطريقة أخرى. إن وجدت نصًا قرآنيًا خارج هذين القوسين فنبّه عليه في مرحلة "${MST}" بـ "to": null.
+- لا تغيّر ألفاظ الأحاديث والآثار والأبيات المنقولة. لكل حديث أو أثر منقول أعطِ ملاحظة في مرحلة "${HST}": "from" نص الحديث كما في الفقرة، و"to": null، و"why" ملاحظتك عليه (أو "للتحقق من لفظه وتخريجه").
+- التنبيهات على الغموض أو التناقض في المعنى تكون "to": null.
+- لا تصحّح إلا ما أنت متيقن من خطئه. لا تغيّر أسلوب الكاتب إلا في العمق المعمّق.
+- "from" نص منسوخ حرفيًا من الفقرة نفسها (بالحركات والمسافات كما هي)، وأقصر ما يكفي ليكون فريدًا داخل الفقرة، ويُفضَّل كلمة أو كلمتين.
+- "to" البديل الكامل لـ "from". "why" سبب مختصر في جملة واحدة يذكر القاعدة.
+أعد JSON فقط بلا أي نص قبله أو بعده:
+{"fixes":[{"p":رقم_الفقرة,"stage":"اسم المرحلة","from":"...","to":"...","why":"..."}]}
+إن لم تجد شيئًا فأعد {"fixes":[]}.
+
+الفقرات:
+${ids.map(i=>'['+i+'] '+paras[i]).join('\n')}`;
+}
+function readJSON(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('json');return JSON.parse(t.slice(a,b+1));}
+function findWord(full,s){
+  const L=/[ء-يً-ٰٟ-ۓ\w]/;let i=full.indexOf(s),first=i;
+  while(i>=0){if(!L.test(full[i-1]||'')&&!L.test(full[i+s.length]||''))return i;i=full.indexOf(s,i+1);}
+  return first;
+}
+async function run(){
+  if(!sample){$('msg').textContent='جارٍ الاتصال بـ Claude…';sample=await cap('sample');}
+  if(!sample){$('msg').textContent='تعذّر الاتصال بـ Claude من هذا العرض. افتح الأداة من رابطها في claude.ai/artifact ثم أعد المحاولة.';return;}
+  fixes=[];qCount=0;$('msg').textContent='';
+  $('start').disabled=true;$('stop').classList.remove('hide');$('prog').classList.remove('hide');$('barI').style.width='3%';
+  await checkQuran();
+  const bs=batches();
+  ctrl=new AbortController();let failed=0,stopped=false;
+  for(let k=0;k<bs.length;k++){
+    $('progT').textContent='الدفعة '+AD(k+1)+' من '+AD(bs.length)+' · وُجد '+AD(fixes.length)+' ملاحظة حتى الآن';
+    $('barI').style.width=Math.max(3,k/bs.length*100)+'%';
+    let ok=false;
+    for(let tries=0;tries<2&&!ok;tries++){
+      try{
+        const res=await sample(prompt(bs[k]),{signal:ctrl.signal,modelTier:'default'});
+        for(const f of (readJSON(res.text).fixes||[])){
+          const p=Number(f.p);
+          if(!bs[k].includes(p)||typeof f.from!=='string'||!f.from||!paras[p].includes(f.from))continue;
+          const at=findWord(paras[p],f.from);
+          if(quoteRanges(paras[p]).some(([a,b])=>at<b&&at+f.from.length>a))continue;
+          const to=typeof f.to==='string'?f.to:null;if(to===f.from)continue;
+          const st=NAMES.includes(f.stage)&&f.stage!==QST?f.stage:MST;
+          fixes.push({p,at,stage:st,from:f.from,to,why:String(f.why||''),on:to!==null});
+        }
+        ok=true;
+      }catch(e){
+        if(ctrl.signal.aborted){stopped=true;break;}
+        if(e&&e.code==='not_granted'){$('msg').textContent='لم يُسمح للصفحة باستخدام Claude.';stopped=true;break;}
+        if(e&&e.code==='rate_limited')await new Promise(r=>setTimeout(r,8000));
+      }
+    }
+    if(stopped)break;if(!ok)failed++;
+  }
+  $('barI').style.width='100%';
+  $('progT').textContent=(stopped?'توقف التدقيق.':'اكتمل التدقيق.')+(failed?' تعذّرت '+AD(failed)+' دفعة، أعد المحاولة إن أردت.':'');
+  $('start').disabled=false;$('stop').classList.add('hide');
+  fixes.sort((a,b)=>a.p-b.p||a.at-b.at);
+  render();
+}
+$('start').onclick=run;
+$('stop').onclick=()=>ctrl&&ctrl.abort();
+
+/* ---------- عرض النتائج ---------- */
+const dorar=t=>'https://dorar.net/hadith/search?q='+encodeURIComponent(t.replace(DIAC,'').split(/\s+/).slice(0,10).join(' '));
+function render(){
+  $('res').classList.remove('hide');
+  const ap=fixes.filter(f=>f.to!==null).length;
+  $('resT').textContent=fixes.length?('وُجد '+AD(ap)+' تصحيحًا و'+AD(fixes.length-ap)+' تنبيهًا'):'لم يُعثر على أخطاء';
+  const cnt=NAMES.map(n=>[n,fixes.filter(f=>f.stage===n).length]).filter(c=>c[1]);
+  const max=Math.max(1,...cnt.map(c=>c[1]));
+  $('sum').innerHTML=(qCount?'<p class="hint" style="margin:0 0 6px">طوبقت '+AD(qCount)+' آية مع مصحف المدينة.</p>':'')+cnt.map(([n,c])=>'<div class="row"><span>'+n+'</span><span class="m"><i style="width:'+(c/max*100)+'%"></i></span><b>'+AD(c)+'</b></div>').join('');
+  list();
+  $('res').scrollIntoView({behavior:'smooth'});
+}
+function list(){
+  const fl=$('filt').value;
+  const items=fixes.map((f,i)=>[f,i]).filter(([f])=>!fl||f.stage===fl);
+  $('list').innerHTML=items.length?items.map(([f,i])=>{
+    const note=f.to===null,qc=f.font?' class="q"':'';
+    return '<li class="fx'+(note?' note':f.on?'':' off')+'">'+
+      (note?'<span></span>':'<input type="checkbox" data-i="'+i+'"'+(f.on?' checked':'')+' aria-label="تطبيق التصحيح">')+
+      '<div><span class="tag">'+esc(f.stage)+(note?' · تنبيه':'')+'</span><span class="pn">الفقرة '+AD(f.p+1)+'</span>'+
+      '<p class="ch">'+(note?esc(f.from):'<del>'+esc(f.from)+'</del> ← <mark'+qc+'>'+esc(f.to||'(حذف)')+'</mark>')+'</p>'+
+      '<p class="why">'+esc(f.why)+(f.ayah?' <span class="q">﴿'+esc(f.ayah)+'﴾</span>':'')+
+      (f.stage===HST?' · <a href="'+dorar(f.from)+'" target="_blank" rel="noopener">تحقّق في الدرر السنية</a>':'')+'</p></div></li>';
+  }).join(''):'<li class="empty">لا شيء في هذه المرحلة.</li>';
+}
+$('filt').onchange=list;
+$('list').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;fixes[i].on=e.target.checked;e.target.closest('.fx').classList.toggle('off',!fixes[i].on);};
+const setAll=v=>{const fl=$('filt').value;fixes.forEach(f=>{if(f.to!==null&&(!fl||f.stage===fl))f.on=v;});list();};
+$('all').onclick=()=>setAll(true);$('none').onclick=()=>setAll(false);
+
+/* ---------- تطبيق التصحيحات على ملف Word ---------- */
+function setText(t,s){t.textContent=s;t.setAttributeNS(XMLNS,'xml:space','preserve');}
+function splitAt(p,pos){
+  let off=0;
+  for(const s of segsOf(p)){
+    const L=s.text.length;
+    if(pos>off&&pos<off+L){
+      if(!s.simple)return false;
+      const r2=s.r.cloneNode(true);s.r.parentNode.insertBefore(r2,s.r.nextSibling);
+      setText(s.t,s.text.slice(0,pos-off));setText(r2.getElementsByTagNameNS(W,'t')[0],s.text.slice(pos-off));
+      return true;
+    }
+    off+=L;
+  }
+  return true;
+}
+const AFTER=['u','effect','bdr','shd','fitText','vertAlign','rtl','cs','em','lang','eastAsianLayout','specVanish','oMath','rPrChange'];
+function rPrOf(r,doc){let rPr=[...r.children].find(k=>isW(k,'rPr'));if(!rPr){rPr=doc.createElementNS(W,'w:rPr');r.insertBefore(rPr,r.firstChild);}return rPr;}
+function mark(r,doc,font,hl){
+  const rPr=rPrOf(r,doc);
+  if(font)[...rPr.children].filter(k=>isW(k,'rFonts')).forEach(k=>k.remove());
+  if(hl){[...rPr.children].filter(k=>isW(k,'highlight')).forEach(k=>k.remove());
+  const h=doc.createElementNS(W,'w:highlight');h.setAttributeNS(W,'w:val','yellow');
+  rPr.insertBefore(h,[...rPr.children].find(k=>k.namespaceURI===W&&AFTER.includes(k.localName))||null);}
+  if(font){
+    const f=doc.createElementNS(W,'w:rFonts');['ascii','hAnsi','cs','eastAsia'].forEach(a=>f.setAttributeNS(W,'w:'+a,QFONT));
+    const st=[...rPr.children].find(k=>isW(k,'rStyle'));rPr.insertBefore(f,st?st.nextSibling:rPr.firstChild);
+  }
+}
+function trim(from,to){
+  const m=Math.min(from.length,to.length);let a=0;
+  while(a<m&&from[a]===to[a])a++;
+  a=a>=from.length?0:from.lastIndexOf(' ',a-1)+1;
+  let b=0;while(b<m-a&&from[from.length-1-b]===to[to.length-1-b])b++;
+  if(b){const sp=from.indexOf(' ',from.length-b);b=sp<0||sp<a?0:from.length-sp;}
+  return [a,b];
+}
+function apply(p,f,doc,hl){
+  const full=textOf(p);
+  const idx=full.substr(f.at,f.from.length)===f.from?f.at:findWord(full,f.from);if(idx<0)return false;
+  const [a,b]=f.noTrim?[0,0]:trim(f.from,f.to);
+  const s=idx+a,e=idx+f.from.length-b,rep=f.to.slice(a,f.to.length-b);
+  if(e<=s)return false;
+  let off=0;
+  for(const g of segsOf(p)){const L=g.text.length;if(L&&off<e&&off+L>s&&!g.simple)return false;off+=L;}
+  if(!splitAt(p,s)||!splitAt(p,e))return false;
+  off=0;const inside=[];
+  for(const g of segsOf(p)){const L=g.text.length;if(L&&off>=s&&off+L<=e)inside.push(g);off+=L;}
+  if(!inside.length||inside.some(g=>!g.simple))return false;
+  if(rep){setText(inside[0].t,rep);mark(inside[0].r,doc,f.font,hl);inside.slice(1).forEach(g=>g.r.remove());}
+  else inside.forEach(g=>g.r.remove());
+  return true;
+}
+async function save(name,data){
+  if(!downloads)downloads=await cap('downloads');
+  if(!downloads){$('msg').textContent='التنزيل غير متاح في هذا العرض. افتح الأداة من رابطها في claude.ai.';return;}
+  try{await downloads.save({filename:name,data});}
+  catch(e){if(e&&e.code!=='declined')$('msg').textContent='تعذّر حفظ الملف. حاول مرة أخرى.';}
+}
+async function build(hl){
+  const doc=parse(xml);const ps=parasOf(doc);let n=0,skip=0;
+  const todo=fixes.filter(f=>f.to!==null&&f.on).slice().sort((a,b)=>a.p-b.p||b.at-a.at);
+  let lastP=-1,lastStart=Infinity;
+  for(const f of todo){
+    if(f.p!==lastP){lastP=f.p;lastStart=Infinity;}
+    if(f.at+f.from.length>lastStart){skip++;continue;}
+    if(apply(ps[f.p],f,doc,hl)){n++;lastStart=f.at;}else skip++;
+  }
+  zip.file('word/document.xml',new XMLSerializer().serializeToString(doc));
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
+  zip.file('word/document.xml',xml);
+  $('msg').textContent=skip?('طُبّق '+AD(n)+' تصحيحًا، وتعذّر تطبيق '+AD(skip)+' آليًا بسبب تنسيق خاص أو تداخل؛ تجدها في التقرير.'):'';
+  await save(fname+(hl?'-مظلل للمراجعة':'-مصحح')+'.docx',blob);
+}
+$('dl').onclick=()=>build(false);
+$('dlh').onclick=()=>build(true);
+$('dlr').onclick=()=>{
+  const row=f=>'<tr><td>'+AD(f.p+1)+'</td><td>'+esc(f.stage)+'</td><td>'+esc(f.from)+'</td><td'+(f.font?' class="q"':'')+'>'+(f.to===null?'— تنبيه —':esc(f.to||'(حذف)'))+'</td><td>'+esc(f.why)+(f.ayah?' <span class="q">﴿'+esc(f.ayah)+'﴾</span>':'')+(f.stage===HST?' <a href="'+dorar(f.from)+'">الدرر السنية</a>':'')+'</td><td>'+(f.to===null?'للمراجعة':f.on?'طُبّق':'لم يُطبَّق')+'</td></tr>';
+  const html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير التدقيق</title><style>body{font:16px/1.7 "Noto Naskh Arabic","Traditional Arabic",serif;max-width:1000px;margin:30px auto;padding:0 16px;color:#18201d}h1{color:#1d4d3b}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfd6d1;padding:6px 8px;vertical-align:top;text-align:right}th{background:#e8efea}td:nth-child(4){background:#fff6a8}.q{font-family:"'+QFONT+'",serif;font-size:1.15em}</style></head><body><h1>تقرير تدقيق: '+esc(fname)+'</h1><p>أداة «تَقْوِيمٌ» · إعداد أ. أنس حسام عكيلة</p><p>عمق التدقيق: '+esc(val('lvl'))+' · نوع النص: '+esc(val('kind'))+' · رسم الآيات: '+esc(val('rasm'))+' · الملاحظات: '+AD(fixes.length)+(qCount?' · آيات طوبقت: '+AD(qCount):'')+'</p><table><tr><th>الفقرة</th><th>المرحلة</th><th>الأصل</th><th>التصحيح</th><th>السبب</th><th>الحالة</th></tr>'+fixes.map(row).join('')+'</table></body></html>';
+  save('تقرير-'+fname+'.html',html);
+};
+$('font').onclick=async e=>{
+  e.preventDefault();
+  try{const b=await (await fetch('hafs.ttf')).blob();await save('KFGQPC HAFS Uthmanic Script.ttf',b);}
+  catch(err){$('msg').textContent='تعذّر تنزيل الخط.';}
+};
+}
+</script>
+</body>
+</html>
